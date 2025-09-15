@@ -4,6 +4,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\UsuarioController;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\TareasController;
 /*
 |--------------------------------------------------------------------------
 | API Routes
@@ -30,3 +31,13 @@ Route::prefix('usuarios')->group(function () {
 
 Route::post('/login', [AuthController::class, 'login']);
 Route::middleware('auth:sanctum')->post('/logout', [AuthController::class, 'logout']);
+
+
+// Rutas para el controlador de tareas
+Route::prefix('tareas')->group(function () {
+    Route::get('/listTareas', [TareasController::class, 'index']);
+    Route::post('/addTareas', [TareasController::class, 'store']);
+    Route::get('/getTareas/{id}', [TareasController::class, 'show']);
+    Route::put('/updateTareas/{id}', [TareasController::class, 'update']);
+    Route::delete('/deleteTareas/{id}', [TareasController::class, 'destroy']);
+});
