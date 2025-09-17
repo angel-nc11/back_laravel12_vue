@@ -40,4 +40,5 @@ Route::prefix('tareas')->group(function () {
     Route::get('/getTareas/{id}', [TareasController::class, 'show']);
     Route::put('/updateTareas/{id}', [TareasController::class, 'update']);
     Route::delete('/deleteTareas/{id}', [TareasController::class, 'destroy']);
+    Route::get('/user/{userId}', [TareasController::class, 'listByUser']);
 });

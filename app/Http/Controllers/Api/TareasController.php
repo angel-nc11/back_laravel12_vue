@@ -17,6 +17,14 @@ class TareasController extends Controller
         return response()->json(TareasModel::all());
     }
 
+    public function listByUser($userId)
+{
+    $tareas = TareasModel::where('usuario_id', $userId)->get();
+    return response()->json($tareas);
+}
+
+// En routes/api.php
+
     /**
      * Show the form for creating a new resource.
      */
@@ -55,9 +63,6 @@ class TareasController extends Controller
             'message' => 'Tarea creada con exito.',
             'status' => true
         ], 200);
-
-       
-
 
     }
       
